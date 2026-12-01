@@ -120,3 +120,24 @@
 .cpb-u-version{border-top:1px solid var(--SmartThemeBorderColor,currentColor);padding:8px 2px}
 .cpb-u-content{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.5;margin-top:5px}
 .cpb-u-nav[hidden],.cpb-u-tools[hidden],.cpb-u-detail[hidden]{display:none!important}
+
+/* Compact, independently scrollable preset comparison list. */
+#cpb-settings-root .cpb-u-tools:not([hidden]){
+ display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;gap:6px;align-items:center;
+}
+#cpb-settings-root .cpb-u-tools .menu_button{
+ width:auto!important;min-width:max-content!important;max-width:none!important;
+ white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;
+ padding:5px 8px;writing-mode:horizontal-tb;
+}
+#cpb-settings-root .cpb-u-list{
+ display:flex;flex-direction:column;gap:5px;
+ max-height:min(360px,42dvh);overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior-y:contain;touch-action:pan-y;min-height:0;
+ padding:2px 4px 2px 0;
+}
+#cpb-settings-root .cpb-u-item{flex:0 0 auto;padding:5px 8px;}
+#cpb-settings-root .cpb-u-head{gap:6px;}
+#cpb-settings-root .cpb-u-title{gap:1px;padding:0;line-height:1.25;}
+#cpb-settings-root .cpb-u-lock{width:32px!important;min-width:32px!important;min-height:30px;padding:3px;}
+#cpb-settings-root .cpb-u-meta{line-height:1.25;}
