@@ -150,3 +150,28 @@
  overflow-x:hidden!important;
  flex-shrink:0;
 }
+
+#cpb-settings-root [data-cpb-panel="update"] [data-u="rows"]{
+ max-height:70vh!important;max-height:70dvh!important;
+}
+#cpb-settings-root .cpb-u-head input[type="checkbox"]{
+ appearance:none!important;-webkit-appearance:none!important;
+ display:inline-grid!important;place-content:center!important;
+ width:19px!important;height:19px!important;min-width:19px!important;
+ margin:0!important;padding:0!important;border:1.5px solid currentColor!important;
+ border-radius:4px!important;background:transparent!important;color:var(--SmartThemeBodyColor,currentColor)!important;
+ opacity:1!important;box-shadow:none!important;cursor:pointer;
+}
+#cpb-settings-root .cpb-u-head input[type="checkbox"]::before{
+ content:""!important;display:block!important;width:auto!important;height:auto!important;
+ background:none!important;transform:none!important;position:static!important;
+}
+#cpb-settings-root .cpb-u-head input[type="checkbox"]:checked:not(:disabled)::before{
+ content:"✓"!important;font:bold 17px/1 sans-serif!important;color:inherit!important;
+}
+#cpb-settings-root .cpb-u-head input[type="checkbox"]:disabled{
+ opacity:.45!important;cursor:default;
+}
+#cpb-settings-root .cpb-u-head input[type="checkbox"]:disabled::before{
+ content:"−"!important;font:bold 16px/1 sans-serif!important;color:inherit!important;
+}
