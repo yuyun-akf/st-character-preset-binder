@@ -488,6 +488,14 @@ function installUI() {
       </div>`;
     parent.append(root);
     installThemeUI(root);
+    import('./preset-updater.js').then(({installUpdater}) => {
+        installUpdater(root, getSettings, saveSettings, updatePanel);
+        const tab = root.querySelector('[data-cpb-tab="update"]');
+        tab.addEventListener('click', () => {
+            root.querySelectorAll('[data-cpb-tab]').forEach(b => b.setAttribute('aria-selected', String(b === tab)));
+            root.querySelectorAll('[data-cpb-panel]').forEach(p => p.hidden = p.dataset.cpbPanel !== 'update');
+        });
+    }).catch(error => console.error('[Character Preset Binder] Updater unavailable:', error));
     const query = id => root.querySelector(`#${id}`);
     elements = {
         enabled: query('cpb-enabled'), currentCharacter: query('cpb-character'), api: query('cpb-api'), alias: query('cpb-alias'),
