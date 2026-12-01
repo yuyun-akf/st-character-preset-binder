@@ -141,3 +141,12 @@
 #cpb-settings-root .cpb-u-title{gap:1px;padding:0;line-height:1.25;}
 #cpb-settings-root .cpb-u-lock{width:32px!important;min-width:32px!important;min-height:30px;padding:3px;}
 #cpb-settings-root .cpb-u-meta{line-height:1.25;}
+
+/* WebView fallback and adaptive comparison viewport. */
+#cpb-settings-root [data-cpb-panel="update"] [data-u="rows"]{
+ max-height:55vh!important;
+ max-height:55dvh!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+ flex-shrink:0;
+}
