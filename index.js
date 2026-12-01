@@ -9,6 +9,8 @@ import { getRequestHeaders, chat_metadata } from '../../../../script.js';
 import { background_settings } from '../../../backgrounds.js';
 import { selected_world_info, world_names } from '../../../world-info.js';
 
+import { installUpdater } from './preset-updater.js';
+
 const EXTENSION_KEY = 'st_character_preset_binder';
 const ROOT_ID = 'cpb-settings-root';
 const APPLY_DELAY_MS = 160;
@@ -487,6 +489,7 @@ function installUI() {
         </div>
       </div>`;
     parent.append(root);
+    installUpdater(root, getSettings, saveSettings, updatePanel);
     installThemeUI(root);
     const query = id => root.querySelector(`#${id}`);
     elements = {
